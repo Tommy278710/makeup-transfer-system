@@ -13,9 +13,7 @@ import gdown
 
 import io
 
-# ============================================================
-# PAGE CONFIG
-# ============================================================
+
 
 st.set_page_config(
     page_title="BeautyGAN Makeup Transfer",
@@ -23,9 +21,6 @@ st.set_page_config(
     layout="wide"
 )
 
-# ============================================================
-# CUSTOM CSS
-# ============================================================
 st.markdown("""
 <style>
 
@@ -97,15 +92,9 @@ h1 {
 
 </style>
 """, unsafe_allow_html=True)
-# ============================================================
-# DEVICE
-# ============================================================
 
 DEVICE = torch.device("cpu")
 
-# ============================================================
-# RESIDUAL BLOCK
-# ============================================================
 
 class ResidualBlock(nn.Module):
 
@@ -146,9 +135,6 @@ class ResidualBlock(nn.Module):
 
         return x + self.block(x)
 
-# ============================================================
-# GENERATOR
-# ============================================================
 
 class Generator(nn.Module):
 
@@ -264,9 +250,7 @@ class Generator(nn.Module):
 
         return x
 
-# ============================================================
-# LOAD MODEL
-# ============================================================
+
 @st.cache_resource
 def load_model():
 
@@ -287,9 +271,6 @@ def load_model():
 
     model.eval()
     return model
-# ============================================================
-# IMAGE TRANSFORMS
-# ============================================================
 
 transform = transforms.Compose([
 
@@ -305,11 +286,6 @@ transform = transforms.Compose([
     )
 ])
 
-# ============================================================
-# TENSOR TO IMAGE
-# ============================================================
-
-def tensor_to_pil(tensor):
 
     tensor = tensor.squeeze(0)
 
@@ -322,9 +298,6 @@ def tensor_to_pil(tensor):
     )
 
     return image
-# ============================================================
-# LIGHT IMAGE ENHANCEMENT
-# ============================================================
 
 def enhance_image(img):
 
@@ -361,9 +334,6 @@ def enhance_image(img):
     )
 
     return Image.fromarray(img)
-# ============================================================
-# BEAUTYGAN INFERENCE
-# ============================================================
 
 def run_beautygan(
     target_img,
@@ -390,9 +360,6 @@ def run_beautygan(
     )
 
     return result
-# ============================================================
-# SIDEBAR
-# ============================================================
 
 with st.sidebar:
 
@@ -476,9 +443,7 @@ with st.sidebar:
 
         Style Transfer
         """)
-# ============================================================
-# HEADER
-# ============================================================
+
 
 st.markdown("""
 <div style='text-align:center'>
@@ -500,9 +465,6 @@ Deep Learning Based Facial Makeup Style Transfer
 
 st.markdown("---")
 
-# ============================================================
-# DASHBOARD METRICS
-# ============================================================
 
 m1, m2, m3, m4 = st.columns(4)
 
@@ -536,15 +498,12 @@ with m4:
 
 st.markdown("---")
 
-# ============================================================
-# PROJECT OVERVIEW CARD
-# ============================================================
 
 st.markdown("""
 <div class='result-card'>
 
 <h3>
-🎯 Project Objective
+Project Objective
 </h3>
 
 <p>
@@ -583,11 +542,7 @@ with st.expander("🔄 System Workflow"):
     Streamlit Deployment
     """)
 
-# ============================================================
-# IMAGE UPLOAD SECTION
-# ============================================================
-st.info("""
-📌 Best Results Tips
+
 
 • Use frontal face images
 
@@ -628,9 +583,7 @@ with right_col:
     )
 
 st.markdown("---")
-# ============================================================
-# DISPLAY INPUT IMAGES
-# ============================================================
+
 
 if reference_file and target_file:
 
@@ -665,13 +618,9 @@ if reference_file and target_file:
         )
 
     st.markdown("---")
-
-    # ========================================================
-    # TRANSFER BUTTON
-    # ========================================================
-
+   #
     if st.button(
-        "✨ Transfer Makeup"
+        Transfer Makeup"
     ):
 
         with st.spinner(
@@ -691,12 +640,7 @@ if reference_file and target_file:
 
         st.markdown("---")
 
-        # ====================================================
-        # RESULTS
-        # ====================================================
-
-        st.subheader(
-            "🎯 Makeup Transfer Results"
+      ransfer Results"
         )
 
         r1, r2, r3 = st.columns(3)
@@ -727,9 +671,7 @@ if reference_file and target_file:
 
         st.markdown("---")
 
-        # ====================================================
-        # RESULT METRICS
-        # ====================================================
+       
 
         st.subheader(
             "📊 Transfer Summary"
@@ -760,9 +702,7 @@ if reference_file and target_file:
 
         st.markdown("---")
 
-        # ====================================================
-        # DOWNLOAD BUTTON
-        # ====================================================
+       
 
         img_buffer = io.BytesIO()
 
@@ -784,10 +724,9 @@ if reference_file and target_file:
 
         st.markdown("---")
 
-        # ====================================================
+       
         # SIDE BY SIDE COMPARISON
-        # ====================================================
-
+        
         st.subheader(
             "🔍 Before vs After"
         )
@@ -810,9 +749,6 @@ if reference_file and target_file:
                 use_container_width=True
             )
 
-# ============================================================
-# FOOTER
-# ============================================================
 
 st.markdown("---")
 
