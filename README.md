@@ -6,7 +6,7 @@ The system explores how deep learning and image-to-image translation techniques 
 
 ---
 
-## 🚀 Project Overview
+## Overview
 
 Traditional makeup application requires time, skill, and experimentation to achieve a desired look.
 
@@ -21,20 +21,20 @@ The project is built around **deep learning and computer vision**, with a focus 
 
 ---
 
-## ✨ Key Features
+##  Key Features
 
-- 💄 Automatic makeup style transfer
-- 🖼️ Reference and target image input
-- 👤 Facial image processing
-- 🎨 Digital makeup transformation
-- 🧠 Deep learning-based image generation
-- 👁️ Computer vision processing
-- ⚡ Interactive application interface
-- 🔬 Experimental AI-based beauty technology
+-  Automatic makeup style transfer
+-  Reference and target image input
+-  Facial image processing
+-  Digital makeup transformation
+-  Deep learning-based image generation
+-  Computer vision processing
+-  Interactive application interface
+-  Experimental AI-based beauty technology
 
 ---
 
-## 🧠 Technologies Used
+##  Technologies Used
 
 ### Programming Language
 
@@ -67,7 +67,7 @@ The project is built around **deep learning and computer vision**, with a focus 
 
 ---
 
-## 🔄 System Workflow
+##  System Workflow
 
 ```text
 Reference Makeup Image
