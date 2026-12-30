@@ -272,6 +272,9 @@ def load_model():
     model.eval()
     return model
 
+
+generator = load_model()
+
 transform = transforms.Compose([
 
     transforms.Resize(
@@ -287,17 +290,12 @@ transform = transforms.Compose([
 ])
 
 
-    tensor = tensor.squeeze(0)
 
+def tensor_to_pil(tensor):
+    tensor = tensor.detach().cpu().squeeze(0)
     tensor = tensor * 0.5 + 0.5
-
-    tensor = tensor.clamp(0,1)
-
-    image = transforms.ToPILImage()(
-        tensor
-    )
-
-    return image
+    tensor = tensor.clamp(0, 1)
+    return transforms.ToPILImage()(tensor)
 
 def enhance_image(img):
 
@@ -619,9 +617,7 @@ if reference_file and target_file:
 
     st.markdown("---")
    #
-    if st.button(
-        Transfer Makeup"
-    ):
+    if st.button("Transfer Makeup"):
 
         with st.spinner(
             "Generating Makeup Transfer..."
@@ -638,10 +634,7 @@ if reference_file and target_file:
 
         st.balloons()
 
-        st.markdown("---")
-
-      ransfer Results"
-        )
+        st.markdown("---")        st.subheader("Transfer Results")
 
         r1, r2, r3 = st.columns(3)
 
