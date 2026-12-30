@@ -17,7 +17,6 @@ import io
 
 st.set_page_config(
     page_title="BeautyGAN Makeup Transfer",
-    page_icon="💄",
     layout="wide"
 )
 
@@ -361,13 +360,13 @@ def run_beautygan(
 
 with st.sidebar:
 
-    st.title("💄 BeautyGAN")
+    st.title(" BeautyGAN")
 
-    st.success("✅ Model Loaded")
+    st.success("Model loaded")
 
     st.markdown("---")
 
-    with st.expander("📖 About Project"):
+    with st.expander(" About Project"):
 
         st.write("""
         BeautyGAN-inspired Makeup Transfer System.
@@ -376,7 +375,7 @@ with st.sidebar:
         to a target face using Deep Learning.
         """)
 
-    with st.expander("📊 Dataset"):
+    with st.expander(" Dataset"):
 
         st.write("""
         Makeup Transfer Own Dataset
@@ -388,7 +387,7 @@ with st.sidebar:
         • Segmentation Masks
         """)
 
-    with st.expander("⚙️ Training"):
+    with st.expander(" Training"):
 
         st.write("""
         Epochs: 100
@@ -400,7 +399,7 @@ with st.sidebar:
         Image Size: 256×256
         """)
 
-    with st.expander("🔄 Workflow"):
+    with st.expander(" Workflow"):
 
         st.write("""
         1. Dataset Collection
@@ -418,7 +417,7 @@ with st.sidebar:
         7. Deployment
         """)
 
-    with st.expander("📈 Evaluation"):
+    with st.expander(" Evaluation"):
 
         st.write("""
         Metrics Used
@@ -428,7 +427,7 @@ with st.sidebar:
         • PSNR
         """)
 
-    with st.expander("🧠 Model"):
+    with st.expander(" Model"):
 
         st.write("""
         BeautyGAN Inspired GAN
@@ -448,7 +447,7 @@ st.markdown("""
 
 <h1 style='color:#e91e63;'>
 
-💄 BeautyGAN Makeup Transfer System
+ BeautyGAN Makeup Transfer System
 
 </h1>
 
@@ -514,7 +513,7 @@ identity of the target person.
 """, unsafe_allow_html=True)
 
 st.markdown("<br>", unsafe_allow_html=True)
-with st.expander("🔄 System Workflow"):
+with st.expander(" System Workflow"):
 
     st.markdown("""
     Dataset Collection
@@ -553,7 +552,7 @@ with st.expander("🔄 System Workflow"):
 • Use one makeup reference image
 """)
 st.subheader(
-    "📤 Upload Images"
+    " Upload Images"
 )
 
 left_col, right_col = st.columns(2)
@@ -561,7 +560,7 @@ left_col, right_col = st.columns(2)
 with left_col:
 
     reference_file = st.file_uploader(
-        "💄 Upload Makeup Reference Image",
+        " Upload Makeup Reference Image",
         type=[
             "jpg",
             "jpeg",
@@ -572,7 +571,7 @@ with left_col:
 with right_col:
 
     target_file = st.file_uploader(
-        "🙂 Upload Target Face Image",
+        " Upload Target Face Image",
         type=[
             "jpg",
             "jpeg",
@@ -594,7 +593,7 @@ if reference_file and target_file:
     ).convert("RGB")
 
     st.subheader(
-        "🖼 Uploaded Images"
+        " Uploaded Images"
     )
 
     c1, c2 = st.columns(2)
@@ -628,12 +627,7 @@ if reference_file and target_file:
                 reference_img
             )
 
-        st.success(
-            "Makeup Transfer Completed Successfully!"
-        )
-
-        st.balloons()
-
+        st.success("Makeup transfer completed.")
         st.markdown("---")        st.subheader("Transfer Results")
 
         r1, r2, r3 = st.columns(3)
@@ -642,7 +636,7 @@ if reference_file and target_file:
 
             st.image(
                 reference_img,
-                caption="💄 Reference Makeup",
+                caption=" Reference Makeup",
                 use_container_width=True
             )
 
@@ -650,7 +644,7 @@ if reference_file and target_file:
 
             st.image(
                 target_img,
-                caption="🙂 Target Face",
+                caption=" Target Face",
                 use_container_width=True
             )
 
@@ -658,7 +652,7 @@ if reference_file and target_file:
 
             st.image(
                 generated_img,
-                caption="✨ Generated Result",
+                caption=" Generated Result",
                 use_container_width=True
             )
 
@@ -667,7 +661,7 @@ if reference_file and target_file:
        
 
         st.subheader(
-            "📊 Transfer Summary"
+            " Transfer Summary"
         )
 
         m1, m2, m3 = st.columns(3)
@@ -706,7 +700,7 @@ if reference_file and target_file:
 
         st.download_button(
 
-            label="⬇ Download Result",
+            label=" Download Result",
 
             data=img_buffer.getvalue(),
 
@@ -721,7 +715,7 @@ if reference_file and target_file:
         # SIDE BY SIDE COMPARISON
         
         st.subheader(
-            "🔍 Before vs After"
+            " Before vs After"
         )
 
         compare1, compare2 = st.columns(2)
@@ -746,7 +740,7 @@ if reference_file and target_file:
 st.markdown("---")
 
 with st.expander(
-    "📚 More About BeautyGAN"
+    " More About BeautyGAN"
 ):
 
     st.write("""
@@ -759,7 +753,7 @@ the identity of the target face.
 """)
 
 with st.expander(
-    "📄 Project Information"
+    " Project Information"
 ):
 
     st.write("""
@@ -802,7 +796,7 @@ Evaluation:
 """)
 
 with st.expander(
-    "👨‍💻 Developer"
+    "‍ Developer"
 ):
 
     st.write("""
@@ -816,7 +810,7 @@ st.markdown("""
 
 <center>
 
-### 💄 BeautyGAN Makeup Transfer System
+###  BeautyGAN Makeup Transfer System
 
 Deep Learning Based Facial Makeup Transfer
 
