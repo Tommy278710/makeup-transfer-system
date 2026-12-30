@@ -798,7 +798,7 @@ Evaluation:
 """)
 
 with st.expander(
-    "‍ Developer"
+    " Developer"
 ):
 
     st.write("""
