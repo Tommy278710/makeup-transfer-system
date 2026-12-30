@@ -291,6 +291,7 @@ transform = transforms.Compose([
 
 
 def tensor_to_pil(tensor):
+    """Convert a normalized model output tensor into a PIL image."""
     tensor = tensor.detach().cpu().squeeze(0)
     tensor = tensor * 0.5 + 0.5
     tensor = tensor.clamp(0, 1)
@@ -336,7 +337,7 @@ def run_beautygan(
     target_img,
     reference_img
 ):
-
+    """Run the generator with the reference makeup and target face images."""
     target_tensor = transform(
         target_img.convert("RGB")
     ).unsqueeze(0)
@@ -615,7 +616,7 @@ if reference_file and target_file:
         )
 
     st.markdown("---")
-   #
+
     if st.button("Transfer Makeup"):
 
         with st.spinner(
@@ -628,7 +629,8 @@ if reference_file and target_file:
             )
 
         st.success("Makeup transfer completed.")
-        st.markdown("---")        st.subheader("Transfer Results")
+        st.markdown("---")
+        st.subheader("Transfer Results")
 
         r1, r2, r3 = st.columns(3)
 
