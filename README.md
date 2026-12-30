@@ -1,30 +1,53 @@
 # Makeup Transfer System
 
-An experimental computer vision project that explores transferring makeup characteristics from a reference face image to a target face image.
+An experimental computer vision application that transfers makeup characteristics from a reference face image to a target face image.
 
-## Overview
+## Workflow
 
-The project investigates image-to-image translation techniques for applying a reference makeup style while retaining the visual identity and facial structure of the target image.
-
-## Inputs
-
-- Target image: the face that receives the makeup style.
-- Reference image: the face that provides the makeup appearance.
-
-## Project Areas
-
-- Face image preprocessing
-- Reference and target image handling
-- Deep learning-based image transformation
-- Generated image inspection
+1. Select a reference image that shows the makeup style.
+2. Select the target face image.
+3. Resize and normalize both images for the model.
+4. Run the generator to produce a transformed image.
+5. Compare the reference, target and generated result.
 
 ## Technology
 
-The project uses Python and deep learning tools. The repository should be consulted for the exact model implementation, dependencies and execution steps.
+- Python
+- PyTorch
+- Streamlit
+- torchvision
+- Pillow
+- gdown for retrieving the trained model weights
 
-## Status and Limitations
+## Setup
 
-This is an experimental project. Output quality can vary with image alignment, lighting, facial pose and the characteristics of the input images. Results should be evaluated visually rather than assumed to be production-ready.
+Use Python 3.11 and the versions listed in `requirements.txt`.
+
+```bash
+python -m venv .venv
+```
+
+On Windows:
+
+```powershell
+.venv\Scripts\Activate.ps1
+pip install -r requirements.txt
+streamlit run app.py
+```
+
+On macOS or Linux:
+
+```bash
+source .venv/bin/activate
+pip install -r requirements.txt
+streamlit run app.py
+```
+
+The application downloads the generator weights from the configured Google Drive file the first time it starts. An internet connection is required for this step. The model runs on CPU when a supported GPU is not available.
+
+## Limitations
+
+The output depends on face alignment, image quality, lighting and the training data. Some generated results may be blurred or may not preserve every facial detail. This is an experimental image-to-image project, not a production photo-editing service.
 
 ## Repository
 
