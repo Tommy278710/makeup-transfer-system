@@ -542,16 +542,14 @@ with st.expander(" System Workflow"):
 
 
 
-• Use frontal face images
-
-• Use good lighting
-
-• Avoid sunglasses
-
-• Use high resolution images
-
-• Use one makeup reference image
-""")
+with st.expander("Image Guidelines"):
+    st.markdown("""
+    - Use frontal face images.
+    - Use even lighting.
+    - Avoid sunglasses and other face coverings.
+    - Use clear, high-resolution images.
+    - Choose one reference image with the makeup style to transfer.
+    """)
 st.subheader(
     " Upload Images"
 )
