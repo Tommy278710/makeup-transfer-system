@@ -4,3 +4,4 @@ torchvision==0.18.1
 Pillow==10.4.0
 numpy==1.26.4
 opencv-python-headless==4.10.0.84
+gdown==5.2.0
