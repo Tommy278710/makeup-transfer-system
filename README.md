@@ -1,96 +1,31 @@
-# 💄 AI Makeup Transfer System
+# Makeup Transfer System
 
-An AI-powered **Computer Vision and Deep Learning** project designed to transfer makeup styles from a reference face image onto a target face image.
-
-The system explores how deep learning and image-to-image translation techniques can be used to digitally apply makeup styles while preserving the identity and facial characteristics of the target person.
-
----
+An experimental computer vision project that explores transferring makeup characteristics from a reference face image to a target face image.
 
 ## Overview
 
-Traditional makeup application requires time, skill, and experimentation to achieve a desired look.
+The project investigates image-to-image translation techniques for applying a reference makeup style while retaining the visual identity and facial structure of the target image.
 
-The **AI Makeup Transfer System** explores an intelligent alternative by allowing users to provide:
+## Inputs
 
-- A **target face image** — the person who will receive the makeup style
-- A **reference makeup image** — the makeup style to be transferred
+- Target image: the face that receives the makeup style.
+- Reference image: the face that provides the makeup appearance.
 
-The system then processes both images and attempts to generate an output image that combines the target person's facial appearance with the makeup characteristics of the reference image.
+## Project Areas
 
-The project is built around **deep learning and computer vision**, with a focus on exploring automated makeup transfer and virtual beauty technology.
+- Face image preprocessing
+- Reference and target image handling
+- Deep learning-based image transformation
+- Generated image inspection
 
----
+## Technology
 
-##  Key Features
+The project uses Python and deep learning tools. The repository should be consulted for the exact model implementation, dependencies and execution steps.
 
--  Automatic makeup style transfer
--  Reference and target image input
--  Facial image processing
--  Digital makeup transformation
--  Deep learning-based image generation
--  Computer vision processing
--  Interactive application interface
--  Experimental AI-based beauty technology
+## Status and Limitations
 
----
+This is an experimental project. Output quality can vary with image alignment, lighting, facial pose and the characteristics of the input images. Results should be evaluated visually rather than assumed to be production-ready.
 
-##  Technologies Used
+## Repository
 
-### Programming Language
-
-- Python
-
-### Deep Learning
-
-- PyTorch
-- Torchvision
-- Deep Learning
-- Generative Models
-
-### Computer Vision
-
-- OpenCV
-- Image Processing
-- Facial Image Analysis
-
-### Application
-
-- Streamlit
-
-### Development Tools
-
-- Google Colab
-- Kaggle
-- Visual Studio Code
-- Git
-- GitHub
-
----
-
-##  System Workflow
-
-```text
-Reference Makeup Image
-          │
-          ▼
-   Image Preprocessing
-          │
-          │
-          ├───────────────┐
-          │               │
-          ▼               ▼
-Target Face Image   Makeup Reference
-          │               │
-          └───────┬───────┘
-                  │
-                  ▼
-        Deep Learning Model
-                  │
-                  ▼
-         Makeup Style Transfer
-                  │
-                  ▼
-          Generated Output
-                  │
-                  ▼
-       Makeup-Transferred Image# makeup-transfer-system
+[View source code](https://github.com/Tommy278710/makeup-transfer-system)
